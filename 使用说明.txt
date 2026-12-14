@@ -1,0 +1,56 @@
+﻿NCM 批量转换工具 使用说明
+==============================
+
+一、这是什么
+  .ncm 是网易云音乐的加密封装格式，内部的音频通常是 FLAC 或 MP3。
+  本工具按公开算法把 .ncm 还原成可以直接播放的 .flac / .mp3 文件，
+  适合拷贝到自己的播放器、手机或车载设备里使用。
+  请仅转换您自己有权使用的音乐文件。
+
+二、最简单用法（双击）
+  1. 双击「批量转换NCM.bat」。
+  2. 在弹出的窗口里选择存放歌曲的文件夹（会包含子文件夹里的所有 .ncm）。
+  3. 转换结果保存在每个歌曲旁边（文件名会按「歌手 - 歌名」命名）。
+
+  也可以直接把 .ncm 文件或整个文件夹拖到「批量转换NCM.bat」图标上松手，
+  就会自动转换拖进来的内容。
+
+三、转换后的格式
+  NCM 里是 FLAC 就还原成 .flac，是 MP3 就还原成 .mp3，原样无损。
+  默认不做转码，所以转换速度很快。
+  如果想强制把 FLAC 转成 MP3（例如某些播放器不支持 FLAC），
+  需要电脑上装有 ffmpeg，并用下面的命令行方式加 --format mp3。
+
+四、命令行高级用法
+  在歌曲文件夹里打开命令行（地址栏输入 cmd 回车），执行：
+
+    py -3 ncm_converter.py "D:\我的音乐"                     # 还原该文件夹全部 NCM
+    py -3 ncm_converter.py "D:\我的音乐" --format mp3        # 转码成 MP3（需 ffmpeg）
+    py -3 ncm_converter.py "D:\我的音乐" --out "D:\输出"     # 输出到指定目录
+    py -3 ncm_converter.py "D:\我的音乐" --cover             # 额外保存封面图
+    py -3 ncm_converter.py "1.ncm" "2.ncm"                   # 只转换指定的几个文件
+
+  常用选项：
+    --format original|mp3|flac   输出格式（默认 original）
+    --bitrate 320                MP3 转码码率
+    --no-tag                     不写入歌名/歌手/封面信息
+    --force                      覆盖已存在的同名文件
+    --no-recursive               不处理子文件夹
+
+五、常见问题
+  Q: 双击后提示找不到 Python？
+     A: 去 https://www.python.org/downloads/ 安装 Python，勾选
+        "Add Python to PATH"，然后重新双击 bat 即可（依赖会自动安装）。
+  Q: 提示未找到 ffmpeg？
+     A: 只在用 --format mp3 把 FLAC 转 MP3 时才需要 ffmpeg。
+        默认还原原始格式不需要。需要时可安装 ffmpeg 并加入 PATH。
+  Q: 歌曲信息（歌名/封面）没写进去？
+     A: 不影响音频本身。一般是因为缺少 mutagen 库，bat 会自动补装；
+        再不行就把 .ncm 的原始文件名留着做标题。
+  Q: 转换失败提示密钥解密失败？
+     A: 文件可能损坏或不是标准 NCM 文件，该文件会被跳过，其余正常转换。
+
+六、文件清单
+  ncm_converter.py        转换主程序
+  批量转换NCM.bat         双击启动器（自动安装依赖并运行）
+  使用说明.txt            本说明
